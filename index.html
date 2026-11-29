@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ideen-Arena</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262a33;--txt:#eef0f4;--mut:#9aa1ae;--like:#2ecc8f;--dis:#ff5a6e;--flex:#ffc233;--acc:#7c8cff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+header{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 14px}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:520px;margin:0 auto}
+.logo{font-weight:800;letter-spacing:.2px}
+.timer{font-size:.8rem;color:var(--mut)}
+nav{display:flex;gap:6px;max-width:520px;margin:8px auto 0}
+nav button{flex:1;padding:8px 4px;border-radius:10px;font-size:.85rem;color:var(--mut);background:var(--card)}
+nav button.on{background:var(--acc);color:#0b0d12;font-weight:700}
+main{max-width:520px;margin:0 auto;padding:12px 14px 40px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.chip{white-space:nowrap;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:.82rem;color:var(--mut)}
+.chip.on{border-color:var(--acc);color:var(--txt)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;height:68dvh;min-height:420px;overflow-y:auto;position:relative}
+.hero{height:62dvh;min-height:400px;position:relative;background-size:cover;background-position:center}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.85))}
+.hero .cap{position:absolute;left:16px;right:16px;bottom:16px}
+.hero h2{font-size:1.5rem;line-height:1.2}
+.hero p{color:#dfe3ea;margin-top:4px}
+.hint{position:absolute;right:14px;top:14px;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:99px;font-size:.75rem}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.badge{font-size:.72rem;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.14)}
+.badge.ki{background:rgba(124,140,255,.35)}.badge.noki{background:rgba(46,204,143,.3)}.badge.mix{background:rgba(255,194,51,.3)}
+.more{padding:18px 16px 28px}
+.more h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:16px 0 6px}
+.more p{white-space:pre-wrap}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.gal img{width:100%;border-radius:12px;aspect-ratio:4/3;object-fit:cover}
+.more a{color:var(--acc);word-break:break-all}
+.actions{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:14px}
+.act{width:68px;height:68px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-size:1.7rem;display:grid;place-items:center;transition:transform .1s}
+.act:active{transform:scale(.92)}
+.act.d{border-color:var(--dis)}.act.l{border-color:var(--like)}.act.f{border-color:var(--flex);width:58px;height:58px;font-size:1.4rem;position:relative}
+.act small{position:absolute;bottom:-18px;font-size:.7rem;color:var(--mut)}
+.act:disabled{opacity:.35}
+.empty{text-align:center;color:var(--mut);padding:60px 10px}
+.empty b{display:block;color:var(--txt);font-size:1.2rem;margin-bottom:6px}
+.row{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}
+.row .rk{width:30px;text-align:center;font-weight:800;font-size:1.1rem}
+.row img,.row .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none}
+.row .t{flex:1;min-width:0}.row .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t span{color:var(--mut);font-size:.8rem}
+.row .sc{text-align:right;font-weight:700}.row .sc span{display:block;font-weight:400;color:var(--mut);font-size:.72rem}
+select,input,textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:10px 12px;font:inherit}
+label{display:block;margin:14px 0 6px;font-size:.85rem;color:var(--mut)}
+textarea{min-height:130px;resize:vertical}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:9px 4px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:.85rem}
+.seg button.on{border-color:var(--acc);background:rgba(124,140,255,.18)}
+.btn{display:block;width:100%;margin-top:18px;padding:13px;border-radius:12px;background:var(--acc);color:#0b0d12;font-weight:700}
+.btn.sec{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+.prev{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.prev img{width:72px;height:72px;object-fit:cover;border-radius:10px}
+.note{font-size:.8rem;color:var(--mut);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000c;padding:10px 16px;border-radius:99px;font-size:.9rem;z-index:20}
+dialog{border:0;background:transparent;max-width:96vw}dialog::backdrop{background:rgba(0,0,0,.7)}
+.cert{width:min(92vw,640px);background:#fffaf0;color:#2b2113;border:10px double #b8892b;padding:34px 24px;text-align:center;font-family:Georgia,serif}
+.cert .k{letter-spacing:.3em;font-size:.8rem;color:#8a6516}
+.cert h1{font-size:1.7rem;margin:10px 0}.cert h2{font-size:1.5rem;margin:14px 0 4px;color:#7a4b00}
+.cert p{margin:6px 0}.cert .sig{margin-top:22px;font-size:.8rem;color:#6d5a37}
+@media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:fixed;inset:0;margin:auto;height:fit-content}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="logo">💡 Ideen-Arena</div><div class="timer" id="timer"></div></div>
+  <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+
+<script>
+/* ======== Einstellungen (leicht anpassbar) ======== */
+const CFG = { likeW:1, flexW:3, disW:-0.5, flexPerWeek:3, maxImgs:4, maxImgPx:900 };
+const CATS = [
+  {id:'ki',   name:'KI-Projekte', emoji:'🤖'},
+  {id:'buch', name:'Bücher',      emoji:'📚'},
+  {id:'werk', name:'Werkstatt',   emoji:'🛠️'},
+  {id:'sonst',name:'Sonstiges',   emoji:'✨'}
+];
+const KI = {ki:'KI-gestützt', mix:'Teils KI', noki:'Ohne KI'};
+const LS = 'ideenarena.v1';
+
+/* ======== Hilfsfunktionen ======== */
+const $ = (s,r=document)=>r.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2,10);
+function weekId(d=new Date()){ // ISO-Woche, Wechsel Montag 00:00 (lokal)
+  const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+  const n=t.getUTCDay()||7; t.setUTCDate(t.getUTCDate()+4-n);
+  const y=t.getUTCFullYear(), w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);
+  return y+'-W'+String(w).padStart(2,'0');
+}
+function weekEnd(){const d=new Date();d.setHours(0,0,0,0);const n=d.getDay()||7;d.setDate(d.getDate()+(8-n));return d}
+function prevWeek(){const d=new Date();d.setDate(d.getDate()-7);return weekId(d)}
+function art(emoji,a,b){const s=`<svg xmlns='http://www.w3.org/2000/svg' width='800' height='1000'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='800' height='1000' fill='url(#g)'/><text x='400' y='480' font-size='260' text-anchor='middle'>${emoji}</text></svg>`;return 'data:image/svg+xml;utf8,'+encodeURIComponent(s).replace(/'/g,'%27')}
+const score = p => p.l*CFG.likeW + p.f*CFG.flexW + p.d*CFG.disW;
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),1800)}
+
+/* ======== Daten ======== */
+let S;
+function seed(){
+  const cw=weekId(), pw=prevWeek();
+  const P=(o)=>({id:uid(),author:'Demo',l:0,d:0,f:0,links:'',images:[],...o});
+  return {
+    me:{id:uid(),name:'Ich'},
+    projects:[
+      P({week:pw,cat:'ki',ki:'ki',title:'Oma-Rezepte-Bot',tagline:'Ein Chatbot, der Familienrezepte aus Sprachnachrichten sammelt.',desc:'Enkel nehmen Omas Kochanleitungen als Sprachnachricht auf – der Bot macht daraus saubere Rezeptkarten mit Mengen.\n\nWarum? Familienwissen geht sonst verloren.',author:'Mia',l:41,d:3,f:9,images:[art('👵','#ff9a8b','#ff6a88')]}),
+      P({week:pw,cat:'werk',ki:'noki',title:'Bank aus Paletten',tagline:'Gartenbank für unter 20 €, Anleitung in 6 Schritten.',desc:'Komplett ohne KI, nur Säge, Schleifpapier und Geduld.',author:'Tom',l:30,d:2,f:4,images:[art('🪵','#c79a6b','#8b5e34')]}),
+      P({week:pw,cat:'buch',ki:'mix',title:'Der Leuchtturm im Nebel',tagline:'Ein Roman über Mut, geschrieben mit KI als Lektor.',desc:'Die Geschichte schreibe ich selbst, die KI hilft bei Struktur und Korrektur.',author:'Lena',l:22,d:5,f:2,images:[art('🗼','#4facfe','#00c6a7')]}),
+      P({week:cw,cat:'ki',ki:'ki',title:'Lernkarten-Generator',tagline:'Aus jedem PDF werden in Sekunden Lernkarten – mit Spaced Repetition.',desc:'Du lädst Skript oder Artikel hoch, die KI erstellt Frage-Antwort-Karten, die App erinnert dich im richtigen Rhythmus.\n\nZielgruppe: Studierende und Azubis.',links:'https://example.com',author:'Jonas',images:[art('🧠','#a18cd1','#fbc2eb'),art('📇','#84fab0','#8fd3f4')]}),
+      P({week:cw,cat:'werk',ki:'noki',title:'Fahrrad-Werkbank',tagline:'Mobile Werkstatt im Anhänger für Reparaturen im Viertel.',desc:'Einmal im Monat repariere ich mit Nachbarn Räder – Werkzeug und Ersatzteile kommen aus dem Anhänger.',author:'Sarah',images:[art('🚲','#f6d365','#fda085')]}),
+      P({week:cw,cat:'buch',ki:'noki',title:'Die vier Gefährten',tagline:'Psychologie erzählt als Geschichte im Gasthaus am Fluss.',desc:'Vier Figuren erklären, wie wir fühlen, denken und handeln. Handgeschrieben, Kapitel für Kapitel.',author:'Demo',images:[art('🏠','#667eea','#764ba2')]}),
+      P({week:cw,cat:'sonst',ki:'mix',title:'Nachbarschafts-Tauschregal',tagline:'Ein Regal pro Straße – nimm was, gib was.',desc:'Idee: pro Straße ein wetterfestes Regal, einfache Regeln, Karte der Standorte per App.',author:'Ali',images:[art('📦','#43e97b','#38f9d7')]})
+    ],
+    votes:[], flex:{}, certs:{}
+  };
+}
+function load(){try{S=JSON.parse(localStorage.getItem(LS))}catch(e){}; if(!S||!S.projects){S=seed();save()}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('Speicher voll – bitte weniger/kleinere Bilder')}}
+
+/* ======== Logik ======== */
+const cw = ()=>weekId();
+const myVote = pid => S.votes.find(v=>v.pid===pid&&v.by===S.me.id);
+const flexLeft = ()=>CFG.flexPerWeek-(S.flex[cw()]||0);
+function deck(cat){
+  return S.projects.filter(p=>p.week===cw()&&p.author!==S.me.name&&!myVote(p.id)&&(cat==='all'||p.cat===cat));
+}
+function vote(p,type){
+  if(type==='f'){ if(flexLeft()<=0){toast('Keine Flexlikes mehr diese Woche');return false} S.flex[cw()]=(S.flex[cw()]||0)+1 }
+  p[type]++; S.votes.push({pid:p.id,by:S.me.id,type,week:cw()}); save(); return true;
+}
+function ranking(week){return S.projects.filter(p=>p.week===week).sort((a,b)=>score(b)-score(a))}
+
+/* ======== Ansichten ======== */
+let tab='swipe', cat='all', rankWeek=null, draft={cat:'ki',ki:'ki',imgs:[]};
+const TABS=[['swipe','🔥 Swipen'],['rank','🏆 Rangliste'],['new','➕ Einreichen'],['mine','👤 Meine']];
+function render(){
+  $('#nav').innerHTML=TABS.map(([k,n])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${n}</button>`).join('');
+  $('#timer').textContent='Woche endet in '+Math.max(0,Math.ceil((weekEnd()-new Date())/864e5))+' Tg.';
+  ({swipe:vSwipe,rank:vRank,new:vNew,mine:vMine})[tab]();
+  window.scrollTo(0,0);
+}
+function catChips(){return `<div class="chips">${[{id:'all',name:'Alle',emoji:'🌍'},...CATS].map(c=>`<button class="chip ${cat===c.id?'on':''}" data-cat="${c.id}">${c.emoji} ${c.name}</button>`).join('')}</div>`}
+function kiBadge(k){return `<span class="badge ${k}">${k==='ki'?'🤖':k==='mix'?'🤝':'✋'} ${KI[k]}</span>`}
+function catOf(id){return CATS.find(c=>c.id===id)||CATS[3]}
+
+function vSwipe(){
+  const d=deck(cat), p=d[0];
+  let h=catChips();
+  if(!p){h+=`<div class="empty"><b>Alles bewertet 🎉</b>Für diese Auswahl gibt es diese Woche nichts Neues.<br>Schau bei der Rangliste vorbei oder reiche selbst eine Idee ein.</div>`}
+  else{
+    const imgs=p.images.length?p.images:[art(catOf(p.cat).emoji,'#444','#222')];
+    h+=`<div class="card" id="card">
+      <div class="hero" style="background-image:url('${imgs[0]}')"><div class="shade"></div><div class="hint">↓ mehr erfahren</div>
+        <div class="cap"><div class="badges"><span class="badge">${catOf(p.cat).emoji} ${catOf(p.cat).name}</span>${kiBadge(p.ki)}</div>
+        <h2>${esc(p.title)}</h2><p>${esc(p.tagline)}</p></div></div>
+      <div class="more"><h3>Die Idee</h3><p>${esc(p.desc)}</p>
+        ${imgs.length>1?`<h3>Bilder</h3><div class="gal">${imgs.slice(1).map(i=>`<img src="${i}" alt="">`).join('')}</div>`:''}
+        ${p.links?`<h3>Link</h3><p>${p.links.split(/\s+/).filter(l=>/^https?:\/\//.test(l)).map(l=>`<a href="${esc(l)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a>`).join('<br>')}</p>`:''}
+        <h3>Von</h3><p>${esc(p.author)}</p></div></div>
+      <div class="actions">
+        <button class="act d" data-v="d" aria-label="Dislike">👎</button>
+        <button class="act f" data-v="f" aria-label="Flexlike" ${flexLeft()<=0?'disabled':''}>⭐<small>${flexLeft()} übrig</small></button>
+        <button class="act l" data-v="l" aria-label="Like">👍</button>
+      </div><p class="note" style="text-align:center;margin-top:24px">${d.length} Idee${d.length===1?'':'n'} offen · Flexlike zählt ×${CFG.flexW}</p>`;
+    $('#app').dataset.pid=p.id;
+  }
+  $('#app').innerHTML=h;
+}
+function vRank(){
+  const weeks=[...new Set(S.projects.map(p=>p.week))].sort().reverse();
+  if(!weeks.includes(cw()))weeks.unshift(cw());
+  rankWeek=rankWeek&&weeks.includes(rankWeek)?rankWeek:cw();
+  const list=ranking(rankWeek), closed=rankWeek<cw();
+  let h=`<label style="margin-top:0">Woche</label><select id="wk">${weeks.map(w=>`<option ${w===rankWeek?'selected':''} value="${w}">${w}${w===cw()?' (läuft)':''}</option>`).join('')}</select><div style="height:12px"></div>`;
+  if(!list.length)h+=`<div class="empty"><b>Noch nichts da</b>Reiche die erste Idee dieser Woche ein.</div>`;
+  list.forEach((p,i)=>{
+    const img=p.images[0];
+    h+=`<div class="row"><div class="rk">${['🥇','🥈','🥉'][i]||i+1}</div>${img?`<img src="${img}" alt="">`:`<div class="ph"></div>`}
+      <div class="t"><b>${esc(p.title)}</b><span>${catOf(p.cat).emoji} ${esc(p.author)} · 👍${p.l} ⭐${p.f} 👎${p.d}</span></div>
+      <div class="sc">${score(p).toFixed(1)}<span>Punkte</span></div></div>`;
+  });
+  if(list.length&&closed)h+=`<button class="btn" id="cert">🏅 Zertifikat „Tollste Idee der Woche“ ansehen</button>`;
+  else if(list.length)h+=`<p class="note">Die Woche läuft noch. Das Zertifikat gibt es nach Abschluss (Montag 00:00).</p>`;
+  h+=`<p class="note">Punkte: 👍 ${CFG.likeW} · ⭐ ${CFG.flexW} · 👎 ${CFG.disW}</p>`;
+  $('#app').innerHTML=h;
+}
+function vNew(){
+  $('#app').innerHTML=`<form id="f">
+    <label style="margin-top:0">Titel</label><input name="title" maxlength="60" required placeholder="Wie heißt deine Idee?">
+    <label>Kurzbeschreibung (1 Satz)</label><input name="tagline" maxlength="120" required>
+    <label>Kategorie</label><div class="seg" id="segc">${CATS.map(c=>`<button type="button" data-c="${c.id}" class="${draft.cat===c.id?'on':''}">${c.emoji}<br>${c.name}</button>`).join('')}</div>
+    <label>Wird KI genutzt?</label><div class="seg" id="segk">${Object.entries(KI).map(([k,n])=>`<button type="button" data-k="${k}" class="${draft.ki===k?'on':''}">${n}</button>`).join('')}</div>
+    <label>Ausführliche Beschreibung</label><textarea name="desc" maxlength="2000" required placeholder="Worum geht es? Warum ist es eine gute Idee? Was brauchst du?"></textarea>
+    <label>Name</label><input name="author" maxlength="30" required value="${esc(S.me.name)}">
+    <label>Link (optional)</label><input name="links" maxlength="200" placeholder="https://…">
+    <label>Bilder (bis ${CFG.maxImgs}, das erste ist das Titelbild)</label><input type="file" id="img" accept="image/*" multiple>
+    <div class="prev" id="prev"></div>
+    <p class="note">Mit dem Einreichen bestätigst du, dass die Inhalte von dir sind. Deine Idee nimmt an der Abstimmung dieser Woche teil.</p>
+    <button class="btn" type="submit">Einreichen</button></form>`;
+  paintPrev();
+}
+function paintPrev(){const p=$('#prev');if(p)p.innerHTML=draft.imgs.map(i=>`<img src="${i}" alt="">`).join('')}
+function vMine(){
+  const mine=S.projects.filter(p=>p.author===S.me.name&&p.id).sort((a,b)=>b.week.localeCompare(a.week));
+  let h=`<label style="margin-top:0">Dein Anzeigename</label><input id="nm" value="${esc(S.me.name)}" maxlength="30"><div style="height:14px"></div>`;
+  if(!mine.length)h+=`<div class="empty"><b>Noch keine Einreichung</b>Deine Ideen erscheinen hier.</div>`;
+  mine.forEach(p=>{h+=`<div class="row">${p.images[0]?`<img src="${p.images[0]}" alt="">`:`<div class="ph"></div>`}<div class="t"><b>${esc(p.title)}</b><span>${p.week} · ${catOf(p.cat).emoji} ${KI[p.ki]}</span></div><div class="sc">${score(p).toFixed(1)}<span>👍${p.l} ⭐${p.f} 👎${p.d}</span></div></div>`});
+  h+=`<button class="btn sec" id="reset">Demo-Daten zurücksetzen</button><p class="note">Prototyp: Daten liegen nur in diesem Browser (localStorage). Für echte Abstimmung mit mehreren Personen braucht es ein Backend.</p>`;
+  $('#app').innerHTML=h;
+}
+function showCert(){
+  const p=ranking(rankWeek)[0]; if(!p)return;
+  $('#dlg').innerHTML=`<div class="cert"><div class="k">ZERTIFIKAT</div><h1>Tollste Idee der Woche</h1><p>wird verliehen an</p><h2>${esc(p.title)}</h2><p>von ${esc(p.author)}</p>
+   <p>${catOf(p.cat).emoji} ${esc(catOf(p.cat).name)} · ${KI[p.ki]}</p><p>Woche ${esc(rankWeek)} · ${score(p).toFixed(1)} Punkte (👍${p.l} ⭐${p.f} 👎${p.d})</p>
+   <div class="sig">Ideen-Arena · Die Community hat entschieden</div></div>
+   <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sec" id="prt" style="margin:0">Drucken / PDF</button><button class="btn sec" id="cls" style="margin:0">Schließen</button></div>`;
+  $('#dlg').showModal();
+}
+
+/* ======== Events ======== */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a'); if(!t)return;
+  if(t.dataset.tab){tab=t.dataset.tab;render()}
+  else if(t.dataset.cat){cat=t.dataset.cat;render()}
+  else if(t.dataset.v){
+    const p=S.projects.find(x=>x.id===$('#app').dataset.pid);
+    if(p&&vote(p,t.dataset.v)){toast({l:'👍 Like',d:'👎 Dislike',f:'⭐ Flexlike!'}[t.dataset.v]);render()}
+  }
+  else if(t.dataset.c){draft.cat=t.dataset.c;$('#segc').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t))}
+  else if(t.dataset.k){draft.ki=t.dataset.k;$('#segk').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t))}
+  else if(t.id==='cert')showCert();
+  else if(t.id==='cls')$('#dlg').close();
+  else if(t.id==='prt')window.print();
+  else if(t.id==='reset'&&confirm('Alle lokalen Daten zurücksetzen?')){localStorage.removeItem(LS);S=seed();save();tab='swipe';render()}
+});
+document.addEventListener('change',async e=>{
+  if(e.target.id==='wk'){rankWeek=e.target.value;render()}
+  if(e.target.id==='nm'){S.me.name=e.target.value.trim()||'Ich';save()}
+  if(e.target.id==='img'){
+    const files=[...e.target.files].slice(0,CFG.maxImgs);draft.imgs=[];
+    for(const f of files)draft.imgs.push(await shrink(f));paintPrev();
+  }
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='f')return;e.preventDefault();
+  const fd=new FormData(e.target),links=(fd.get('links')||'').trim();
+  S.me.name=fd.get('author').trim()||S.me.name;
+  S.projects.push({id:uid(),week:cw(),cat:draft.cat,ki:draft.ki,title:fd.get('title').trim(),tagline:fd.get('tagline').trim(),desc:fd.get('desc').trim(),
+    author:S.me.name,links,images:draft.imgs,l:0,d:0,f:0});
+  draft={cat:'ki',ki:'ki',imgs:[]};save();toast('Eingereicht – viel Erfolg! 🚀');tab='mine';render();
+});
+function shrink(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+  const k=Math.min(1,CFG.maxImgPx/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.75))};
+  im.onerror=()=>res('');im.src=r.result};r.readAsDataURL(file)}).then(x=>x)}
+
+load();render();
+</script>
+</body>
+</html>
